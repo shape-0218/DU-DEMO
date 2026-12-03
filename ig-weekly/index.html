@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>12월 졸업전시 일정 · 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 마케팅팀에 보여 주는 배포 사본(12-03, U-208) — 원본은 review/ig-weekly-v2/index.html, 끝의 질문 칸·이미지 받기는 이 사본에만. 고칠 땐 원본을 고친 뒤 build-deploy.py로 다시 만들고 ./sync.sh ig-weekly/index.html.
+   전시 정보는 마케팅 「첫째주.html」 그대로, 장소·계정은 졸준위 글 + 12-03 웹 검색 + unsigned_seoul 캘린더(사실 정보만, 확인 필요).
+   카드 = 1080×1350(4:5)을 줄여 보여 줌. 카드 안 글자는 정보 줄 28 이상·굵기 600까지. ?c=<번호>&m=p|a 로 한 장만 1080×1350 (이미지 내보내기용). */
+:root {
+  --text-primary: #18181b; --text-secondary: #3f3f47; --text-teritary: #71717b;
+  --bg-secondary: #f4f4f5; --line: #e4e4e7; --ink: #18181b; --off: #d4d4d8;
+  --pad: 20px; --k: .3;
+}
+@media (min-width: 768px) { :root { --pad: 32px; --k: .34; } }
+@media (min-width: 1100px) { :root { --pad: 48px; } }
+*, *::before, *::after { box-sizing: border-box; letter-spacing: -0.03em; line-height: 1.4; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text-primary); font: 400 14px/1.4 "Pretendard Variable", Pretendard, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; border-radius: 4px; }
+b { font-weight: 600; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 32px var(--pad) 64px; }
+h1 { margin: 0; font-size: 20px; font-weight: 700; text-wrap: balance; }
+.lead { margin: 8px 0 0; color: var(--text-secondary); max-width: 72ch; text-wrap: pretty; }
+section { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--ink); }
+h2 { margin: 0; font-size: 18px; font-weight: 600; text-wrap: balance; }
+.sub { margin: 4px 0 0; color: var(--text-teritary); font-size: 12px; font-weight: 500; max-width: 76ch; text-wrap: pretty; }
+.row { margin-top: 16px; display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+.row::-webkit-scrollbar { height: 6px; } .row::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+.item { flex: none; scroll-snap-align: start; width: calc(1080px * var(--k)); }
+.fr { width: calc(1080px * var(--k)); height: calc(1350px * var(--k)); overflow: hidden; outline: 1px solid var(--line); outline-offset: -1px; position: relative; }
+.cap { margin: 6px 0 0; font-size: 12px; font-weight: 500; color: var(--text-teritary); font-variant-numeric: tabular-nums; }
+ul.notes { margin: 12px 0 0; padding-left: 18px; color: var(--text-secondary); max-width: 76ch; }
+ul.notes li { margin-top: 4px; text-wrap: pretty; }
+/* 이미지 받기 · 질문 · 토스트 */
+.dl { display: inline-block; margin-top: 2px; padding: 12px 0; font-size: 14px; font-weight: 500; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--off); text-underline-offset: 3px; }
+.lead a { color: inherit; text-decoration-color: var(--off); text-underline-offset: 3px; padding-block: 12px; }
+.qs fieldset { margin: 28px 0 0; padding: 0; border: 0; min-width: 0; }
+.qs legend { padding: 0; font-size: 16px; font-weight: 600; text-wrap: balance; }
+.qs .opts { margin-top: 4px; display: grid; max-width: 560px; }
+.qs .op { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; color: var(--text-secondary); }
+.qs .op input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.qs .op input:checked + span { color: var(--text-primary); font-weight: 600; }
+.qs .ta { display: block; width: 100%; max-width: 560px; height: 112px; margin-top: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; line-height: 1.4; color: var(--text-primary); background: #fff; resize: vertical; letter-spacing: -0.03em; }
+.qs .ta::placeholder { color: var(--text-teritary); }
+.qs .ta:focus { border-color: var(--ink); outline: 0; }
+.qs .send { margin-top: 32px; width: 100%; max-width: 560px; height: 44px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform .16s cubic-bezier(.23, 1, .32, 1); }
+.qs .send:active { transform: scale(.96); }
+.qs .hint { margin: 8px 0 0; font-size: 12px; color: var(--text-teritary); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 500; z-index: 50; white-space: nowrap; }
+.tg { margin: 16px 0 0; display: flex; gap: 8px; }
+.tg a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--bg-secondary); color: var(--text-primary); text-decoration: none; font-weight: 500; transition: background-color .15s ease-out; }
+.tg a[aria-current] { background: var(--ink); color: #fff; }
+.tg a:active { transform: scale(.96); }
+
+/* ── 카드 안(1080 기준 px) ── */
+.sl { position: absolute; inset: 0 auto auto 0; width: 1080px; height: 1350px; transform: scale(var(--k)); transform-origin: 0 0; overflow: hidden; background: #fff; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sl .du { position: absolute; top: 96px; left: 96px; width: 92px; height: 52px; display: block; fill: currentColor; }
+.sl .se { position: absolute; top: 104px; right: 96px; font-size: 30px; font-weight: 500; color: var(--text-teritary); letter-spacing: -0.01em; }
+.sl h3 { margin: 0; font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; text-wrap: balance; }
+.sl .meta { font-size: 36px; font-weight: 500; color: var(--text-teritary); letter-spacing: 0; }
+.sl .cv { position: absolute; top: 200px; left: 96px; right: 96px; }
+.sl .cv h3 { font-size: 120px; }
+.sl .cv h3 .n { margin-left: -8px; }
+.sl .cv .meta { margin-top: 28px; }
+
+/* 표지 1: 막대 눈금 */
+.sl .chart { position: absolute; left: 96px; right: 96px; bottom: 148px; height: 420px; }
+.sl .pk { position: absolute; font-size: 30px; font-weight: 600; white-space: nowrap; letter-spacing: -0.02em; }
+.rl { position: relative; }
+.rl i { position: absolute; bottom: 0; background: var(--off); display: block; }
+.rl i.on { background: var(--ink); }
+.rl .ax { position: absolute; left: 0; right: 0; top: 100%; margin-top: 14px; height: 32px; font-size: 26px; font-weight: 500; color: var(--text-teritary); letter-spacing: 0; }
+.rl .ax span { position: absolute; top: 0; white-space: nowrap; }
+.rl .base { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); }
+
+/* 표지 2: 사진 자리 + 홈 포스터 그라데이션(D안 곡선) */
+.sl.ph { background: #a1a1aa; color: #fff; }
+.sl.ph .phbg { position: absolute; inset: 0; background: linear-gradient(160deg, #d4d4d8 0%, #a1a1aa 55%, #71717b 100%); }
+.sl.ph .phlb { position: absolute; left: 96px; right: 96px; top: 560px; text-align: center; font-size: 32px; font-weight: 500; color: #52525b; letter-spacing: -0.01em; }
+.sl.ph .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,.012) 46%, rgba(0,0,0,.049) 52%, rgba(0,0,0,.109) 58%, rgba(0,0,0,.191) 64%, rgba(0,0,0,.293) 70%, rgba(0,0,0,.412) 76%, rgba(0,0,0,.546) 82%, rgba(0,0,0,.691) 88%, rgba(0,0,0,.844) 94%, #000 100%); }
+.sl.ph .du { color: #fff; } .sl.ph .se { color: #fff; opacity: .85; }
+.sl.ph .bt { position: absolute; left: 96px; right: 96px; bottom: 96px; }
+.sl.ph .bt h3 { font-size: 120px; color: #fff; }
+.sl.ph .bt .meta { margin-top: 24px; color: #e4e4e7; }
+.sl.ph .bt h3 .n { margin-left: -8px; }
+
+/* 표지 3: 한 달 달력(날짜별 개막 수) */
+.sl .mcal { position: absolute; left: 96px; right: 96px; top: 640px; }
+.sl .mcal .wd { display: grid; grid-template-columns: repeat(7, 1fr); height: 44px; font-size: 26px; font-weight: 500; color: var(--text-teritary); letter-spacing: 0; border-bottom: 2px solid var(--ink); }
+.sl .mcal .wd span { padding-left: 10px; }
+.sl .mcal .g { display: grid; grid-template-columns: repeat(7, 1fr); }
+.sl .mcal .c { position: relative; height: 112px; border-bottom: 2px solid #fff; border-right: 2px solid #fff; background: var(--bg-secondary); }
+.sl .mcal .c.z { background: transparent; }
+.sl .mcal .c.o { opacity: .45; }
+.sl .mcal .c .d { position: absolute; left: 10px; top: 8px; font-size: 26px; font-weight: 500; color: var(--text-teritary); letter-spacing: 0; }
+.sl .mcal .c .n { position: absolute; left: 10px; bottom: 8px; font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.sl .mcal .c.l2 { background: var(--off); }
+.sl .mcal .c.l3 { background: #71717b; } .sl .mcal .c.l3 .d, .sl .mcal .c.l3 .n { color: #fff; }
+.sl .mcal .c.l4 { background: var(--ink); } .sl .mcal .c.l4 .d, .sl .mcal .c.l4 .n { color: #fff; }
+
+/* 안쪽 1: 구간 달력 */
+.sl .hd { position: absolute; top: 176px; left: 96px; right: 96px; }
+.sl .hd h3 { font-size: 112px; line-height: 1.1; margin-left: -8px; }
+.sl .hd h3 small { font-size: 48px; font-weight: 500; color: var(--text-teritary); letter-spacing: -0.02em; margin-left: 12px; }
+.sl .cal { position: absolute; left: 96px; right: 96px; top: 330px; }
+.sl .cal .days { position: relative; height: 68px; border-bottom: 2px solid var(--ink); }
+.sl .cal .days span { position: absolute; top: 0; text-align: center; font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: 0; }
+.sl .cal .days span em { display: block; font-style: normal; font-size: 22px; font-weight: 500; color: var(--text-teritary); margin-top: 2px; }
+.sl .cal .wk { position: absolute; top: 0; background: var(--bg-secondary); }
+.sl .cal .rw { position: relative; height: 142px; border-top: 1px solid var(--line); }
+.sl .cal .rw:first-of-type { border-top: 0; }
+.sl .cal .rw .nm { position: absolute; left: 0; top: 12px; right: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+.sl .cal .rw .nm span { font-size: 30px; font-weight: 400; color: var(--text-secondary); margin-left: 10px; letter-spacing: -0.02em; }
+.sl .cal .rw .dt { position: absolute; right: 0; top: 18px; font-size: 28px; font-weight: 500; color: var(--text-secondary); letter-spacing: 0; white-space: nowrap; }
+.sl .cal .rw .bar { position: absolute; top: 66px; height: 18px; background: var(--ink); }
+.sl .cal .rw .bar.r { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+.sl .cal .rw .pl { position: absolute; left: 0; right: 0; top: 96px; font-size: 28px; font-weight: 500; color: var(--text-teritary); letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl .star { position: absolute; left: 96px; bottom: 96px; font-size: 28px; font-weight: 500; color: var(--text-teritary); }
+
+/* 안쪽 2: 장소 묶음(노선도) */
+.sl .vh { position: absolute; top: 176px; left: 96px; right: 96px; }
+.sl .vh h3 { font-size: 96px; line-height: 1.1; margin-left: -6px; }
+.sl .vh .meta { margin-top: 12px; font-size: 32px; }
+.sl .line { position: absolute; left: 96px; right: 96px; top: 400px; }
+.sl .st { position: relative; padding: 0 0 36px 76px; }
+.sl .st::before { content: ""; position: absolute; left: 0; top: 14px; width: 28px; height: 28px; border-radius: 50%; border: 4px solid var(--ink); background: #fff; z-index: 1; }
+.sl .st::after { content: ""; position: absolute; left: 12px; top: 42px; bottom: -14px; width: 4px; background: var(--ink); }
+.sl .st:last-child::after { display: none; }
+.sl .st .dt { font-size: 30px; font-weight: 500; color: var(--text-teritary); letter-spacing: 0; }
+.sl .st b { display: inline; font-size: 42px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
+.sl .st span { display: inline; font-size: 28px; color: var(--text-secondary); line-height: 1.3; margin-left: 12px; }
+.sl .st i { display: block; font-style: normal; font-size: 28px; font-weight: 500; color: var(--text-teritary); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.02em; }
+
+/* 끝 */
+.sl .en { position: absolute; top: 200px; left: 96px; right: 96px; }
+.sl .en h3 { font-size: 104px; }
+.sl .url { position: absolute; left: 96px; right: 96px; bottom: 96px; border-top: 2px solid var(--ink); padding-top: 28px; font-size: 44px; font-weight: 500; letter-spacing: -0.02em; }
+
+body.solo { margin: 0; background: #fff; }
+body.solo .wrap { display: none; }
+body.solo #solo .sl { position: relative; transform: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="du" viewBox="0 0 36.39 20.38"><g transform="translate(0 -2.2277)"><path d="M0 22.2812V2.29672H7.05864C14.0867 2.29672 17.7536 6.29972 17.7536 12.2889C17.7536 18.2782 14.0867 22.2812 7.05864 22.2812H0ZM4.95022 17.6976H7.05864C11.0616 17.6976 12.7422 15.6197 12.7422 12.2889C12.7422 8.9582 11.0616 6.88031 7.05864 6.88031H4.95022V17.6976Z"/><path transform="translate(-81.046 0)" d="M109.001 22.6094C103.501 22.6094 100.446 19.3703 100.446 14.2062V2.2277H105.396V14.2062C105.396 16.6507 106.526 18.0258 108.971 18.0258C111.477 18.0258 112.607 16.6813 112.607 14.2062V2.2277H117.435V14.2062C117.435 19.3398 114.41 22.6094 109.001 22.6094Z"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <h1>12월 졸업전시 일정 · 시안</h1>
+  <p class="lead">보내 주신 자료(첫째주.html)의 전시 정보를 그대로 두고 모양만 다시 짠 시안입니다. 표지 3종과 안쪽 2종을 서로 섞어 고를 수 있고, 카드 아래 「이미지 받기」로 이미지를 받으실 수 있습니다. 보신 뒤 <a href="#h-q">맨 아래 질문</a>에 답해 주세요.</p>
+  <p class="tg" role="group" aria-label="전시 아래 줄"><a href="?m=p" id="mp">장소 보기</a><a href="?m=a" id="ma">계정 보기</a></p>
+
+  <section>
+    <h2>표지 3종</h2>
+    <p class="sub">1 막대 눈금(개막일별 개수) · 2 사진 자리(허락받은 포스터나 작품을 넣는 안, 사진이 없어 자리만) · 3 한 달 달력(날짜별 개막 수, 진할수록 많음)</p>
+    <div class="row" id="rowC" tabindex="0" role="region" aria-label="표지 3종"></div>
+  </section>
+
+  <section>
+    <h2>안쪽 1 · 구간 달력</h2>
+    <p class="sub">한 장에 5곳. 장마다 날짜 칸을 그 장의 기간에 맞춰 크게 잡았고, 막대 길이가 전시 기간입니다. 회색 칸은 주말, 끝이 뾰족한 막대는 그 뒤로도 이어지는 전시입니다.</p>
+    <div class="row" id="rowP1" tabindex="0" role="region" aria-label="구간 달력 11장"></div>
+  </section>
+
+  <section>
+    <h2>안쪽 2 · 장소 묶음</h2>
+    <p class="sub">같은 곳에서 여는 전시를 날짜 순서로 이어 붙인 안입니다(노선도처럼). 장소 정보가 있는 곳만 묶었습니다. 동네 이름은 시안용 제안입니다.</p>
+    <div class="row" id="rowP2" tabindex="0" role="region" aria-label="장소 묶음"></div>
+  </section>
+
+  <section>
+    <h2>특별 · 끝 장</h2>
+    <div class="row" id="rowE" tabindex="0" role="region" aria-label="특별과 끝 장"></div>
+  </section>
+
+  <section>
+    <h2>확인이 필요한 것</h2>
+    <ul class="notes">
+      <li>학교·학과·기간은 마케팅 자료 그대로입니다. 장소·계정은 졸준위 게시물 글, 웹 검색, unsigned_seoul의 12월 캘린더에서 확인한 사실 정보만 넣었고(<span id="cnt"></span>) 나머지는 비웠습니다.</li>
+      <li>이번에 새로 넣은 7곳(경희대 조소·한국화, 전남대 서양화, 경북대 조소, 계명대 회화, 중앙대 조소, 성신여대 서양화·섬유텍스타일)의 장소는 unsigned_seoul 캘린더를 근거로 했습니다. 게시 전 학과 공지 확인이 필요합니다.</li>
+      <li>날짜가 자료마다 다른 곳: 중앙대 서양화전공(자료 12.06 시작, 다른 두 곳은 12.07), 성신여대 동양화과(자료 12.15 시작, unsigned 12.09). 카드의 날짜는 마케팅 자료 그대로입니다.</li>
+      <li>「표지 2」의 사진은 허락받은 포스터·작품이 필요합니다. 지금은 자리만 있습니다.</li>
+      <li>표지의 「57곳」은 목록 55곳과 특별 2곳의 합이고, 제목 문구와 동네 이름(인사동·서초 등)은 제안입니다.</li>
+      <li>끝 장 주소는 www.displayu.co.kr입니다. www 없는 주소는 아직 열리지 않아 하나로 정해야 합니다.</li>
+    </ul>
+    <details style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer">장소가 비어 있는 곳</summary><ul class="notes" id="missl"></ul></details>
+  </section>
+
+  <section aria-labelledby="h-q" class="qs">
+    <h2 id="h-q">마케팅팀에 묻고 싶은 것</h2>
+    <p class="sub">고른 뒤 ‘답변 복사’를 눌러 메신저로 보내 주세요. (제안)은 시안을 만든 쪽의 추천입니다.</p>
+    <form id="qf" onsubmit="return false"></form>
+    <button class="send" type="button" id="qcopy">답변 복사</button>
+    <p class="hint">고른 답은 이 기기의 브라우저에만 남습니다.</p>
+  </section>
+</div>
+<div id="solo"></div>
+
+<script>
+/* ── 자료: 마케팅팀 첫째주.html의 data를 그대로(묶음도 같음) ── */
+const SL = [
+ [["11.26–12.02","경희대학교","조소·한국화전공"],["11.27–12.03","전남대학교","서양화전공"],["11.30–12.05","홍익대학교","판화과"],["11.30–12.05","경북대학교","미술학과 조소전공"],["11.30–12.06","계명대학교","회화과"],["11.30–12.06","추계예술대학교","서양화·현대미술전공"]],
+ [["12.01–12.04","백석예술대학교","게임그래픽·만화애니메이션"],["12.01–12.04","명지대학교","디지털콘텐츠디자인학과"],["12.01–12.05","가톨릭대학교","공간디자인·소비자학과"],["12.01–12.05","수원여자대학교","시각디자인 미디어전공"],["12.01–12.05","중앙대학교","조소전공"]],
+ [["12.01–12.06","성신여자대학교","서양화과"],["12.01–12.06","서울예술대학교","시각디자인전공"],["12.01–12.08","동아대학교","미술학과 도예전공"],["12.01–12.08","서울과학기술대학교","조형예술학과"],["12.01–12.19","국민대학교","미술학부 회화전공"]],
+ [["12.02–12.04","연성대학교","건축과"],["12.02–05 / 07–11","백석예술대학교","공간디자인전공"],["12.02–12.06","경희대학교","4D아트융합전공"],["12.02–12.07","극동대학교","디자인학과"],["12.02–12.07","충북대학교","디자인학과"]],
+ [["12.02–12.07","상명대학교","디지털만화영상전공"],["12.02–12.08","건국대학교","커뮤니케이션디자인학과"],["12.02–12.14*","세종대학교","회화과"],["12.03–12.06","연세대학교","디지털아트학과"],["12.03–12.06","명지대학교","멀티디자인학과"]],
+ [["12.03–12.07","경일대학교","사진영상학부"],["12.03–12.08","부산대학교","가구목조형전공"],["12.03–12.08","중앙대학교","시각디자인전공"],["12.04–12.08","대진대학교","시각디자인학과"],["12.04–12.08","명지대학교","비주얼커뮤니케이션디자인전공"],["12.06–12.12","중앙대학교","서양화전공"]],
+ [["12.07–12.11","조선대학교","시각문화큐레이터전공"],["12.07–12.13","성신여자대학교","공예과 섬유·텍스타일전공"],["12.08–12.13","전주대학교","산업디자인학과"],["12.08–12.13","제주대학교","미술학과"],["12.08–12.13","성신여자대학교","공예과 금속전공"]],
+ [["12.08–12.14","덕성여자대학교","서양화전공"],["12.08–14 / 16–22","단국대학교","미술학부 조소과"],["12.09–12.14","수원대학교","조소과"],["12.09–12.14","서울대학교","디자인과"],["12.09–12.14","용인대학교","회화학과"]],
+ [["12.09–12.15*","가천대학교","회화전공"],["12.10–12.12","서울예술대학교","미디어창작학부"],["12.10–12.13","수원여자대학교","시각디자인 그래픽전공"],["12.11–12.16","중앙대학교","사진학과"],["12.11–12.16","계명대학교","시각디자인과"]],
+ [["12.14–12.19","전남대학교","미술학과 한국화전공"],["12.15–12.20","성신여자대학교","동양화과"],["12.16–12.21","서울여자대학교","공예 컬렉터블디자인전공"],["12.17–12.20","한양대학교","응용미술교육과"],["12.18–12.22","인하대학교","디자인테크놀로지학과"]],
+ [["12.19–12.25","PaTI","한배곳 마친보람 맺음전"],["12.22–12.28","동국대학교 WISE캠퍼스","디자인미술학과"],["12.22–12.29","충남대학교","회화과 한국화전공"]]
+];
+const SPECIAL = [
+ {a:"건국대학교", b:"리빙디자인학과 온라인 졸업전시", d:"12.01 -", s:"@kuld_graduation"},
+ {a:"DDP 내일을 여는 디자인전", b:"전국 디자인대학 연합 졸업전시", d:"12.01 - 12.05", s:""}
+];
+
+
+/* ── 장소·계정: 졸준위 게시물 글에서 읽은 값(handoff/grad-shows-2026/joljoon-2026.csv) 중 학과가 같은 것만. 장소는 학교 이름을 빼고 손으로 줄임(확인 필요). 없는 곳은 비움 ── */
+const INFO = {
+  0:  {p:"KUMA미술관 1~4F · 미술대학 1F·6F", a:"@khu_finearts_grad"},
+  1:  {p:"용지관 컨벤션홀"},
+  3:  {p:"대강당 스페이스9"},
+  4:  {p:"극재미술관"},
+  10: {p:"301관 · 아트센터 2F"},
+  33: {p:"난향관 4F 파이룸 · 조형1관 1F S101"},
+  2:  {p:"홍익대학교 현대미술관", a:"@hongik_printmaking"},
+  5:  {p:"창조관 3층, 4층", a:"@cufa_studioart_2026"},
+  7:  {p:"MCC관 1층 코이노이아홀"},
+  8:  {p:"DDP 아트홀 2관 B-1", a:"@cuk_gongso_grad"},
+  11: {p:"조형1관 S101 · 난향관 4F · 수정관 가온갤러리"},
+  12: {p:"서울 중구 예장동 소파로 138", a:"@seoularts.vcdgs"},
+  14: {p:"백주년기념관 1~3층", a:"@snad_fa"},
+  15: {p:"K-art Gallery 2F · 중앙로비 1F · 110호", a:"@kookmin_fineart"},
+  21: {p:"인사동 갤러리 라메르 3층 6·7 전시실", a:"@smu.dcv"},
+  22: {p:"예술디자인대학 9층", a:"@kucdshow"},
+  23: {p:"광개토관 B1 세종뮤지엄갤러리", a:"@sejong_fineart"},
+  24: {p:"백양누리 B1F 무악로타리홀", a:"@ydiagradshow"},
+  27: {p:"부산교육대학교 한새갤러리", a:"@pnu_furnituredesign"},
+  28: {p:"홍익대 대학로아트센터 B2 갤러리 3실", a:"@cau_vd"},
+  29: {p:"홍익대 대학로아트센터 지하 1층", a:"@dju_visual"},
+  30: {p:"부띠크모나코 B1 모나코스페이스", a:"@mju_vcd_2026"},
+  20: {p:"서울 RnL 로즈앤라임 갤러리 2층"},
+  31: {p:"301관 아트센터 301갤러리"},
+  32: {p:"미술관 3층"},
+  34: {a:"@jj_industrial_design"},
+  35: {p:"예술공간 이아", a:"@jnu_fineart_51th"},
+  36: {p:"수정관 1층 가온갤러리", a:"@sswu_metal_2026"},
+  38: {p:"천안캠퍼스 예술대학 A동 전시관", a:"@dku_sculpture_2026"},
+  39: {p:"동덕아트갤러리", a:"@usw_sculpture"},
+  40: {p:"68동 제1파워플랜트 · 220동 우석갤러리"},
+  41: {p:"갤러리 라메르", a:"@yiu_fineart.2026"},
+  42: {p:"비전타워 지하 1층 갤러리", a:"@gachon_fineart_gradshow"},
+  44: {p:"고색뉴지엄 B1 전시실", a:"@swwu.project.x"},
+  45: {p:"부띠끄모나코 지하 1층 모나코스페이스", a:"@cauphoto_vision"},
+  47: {p:"북구 용봉로 77", a:"@cnu_k_art_"},
+  48: {p:"돈암수정캠퍼스", a:"@2026_sungshin_orientalpainting"},
+  49: {p:"인사1010 (종로구 인사동 10길 10)"},
+  51: {p:"모나코스페이스 B1", a:"@inha.dt_26"},
+  54: {p:"서울 인사동 인사1010 B1~1F"}
+};
+const MODE = new URLSearchParams(location.search).get('m') === 'a' ? 'a' : 'p';   // p 장소 · a 계정
+
+/* ── 날짜 계산 ── */
+const Y = 2026, D0 = Date.UTC(Y, 10, 26), DAYS = 34;        // 11.26 ~ 12.29
+const p2 = n => String(n).padStart(2, '0');
+const idx = (m, d) => Math.round((Date.UTC(Y, m - 1, d) - D0) / 864e5);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function parse(str) {
+  const star = str.includes('*'), parts = str.replace('*', '').split('/').map(s => s.trim());
+  let cur = 0; const segs = [];
+  for (const part of parts) {
+    const [x, y] = part.split('–').map(s => s.trim());
+    const one = (t, fallM) => t.includes('.') ? t.split('.').map(Number) : [fallM, Number(t)];
+    const [sm, sd] = one(x, cur); const [em, ed] = one(y, sm);
+    segs.push([sm, sd, em, ed]); cur = em;
+  }
+  return { star, segs };
+}
+const fmtSeg = s => `${p2(s[0])}.${p2(s[1])} - ${p2(s[2])}.${p2(s[3])}`;
+const FLAT = SL.flat();
+const ITEMS = FLAT.map(([d, a, b], i) => ({ ...parse(d), a, b, info: INFO[i] || {} }));
+const PER = 5;   // 한 장에 5곳(글자가 늘어 6곳 장을 나눔, 55곳 = 11장)
+const NCH = Math.ceil(ITEMS.length / PER);
+const meta = r => r.info[MODE] || '';
+const starts = [...ITEMS.map(i => idx(i.segs[0][0], i.segs[0][1])), idx(12, 1), idx(12, 1)];   // 특별 2곳(둘 다 12.01 시작)
+const cnt = Array(DAYS).fill(0); starts.forEach(i => cnt[i]++);
+const MAX = Math.max(...cnt), TOTAL = ITEMS.length + SPECIAL.length;
+const lastStart = Math.max(...starts);
+const dayName = i => { const dt = new Date(D0 + i * 864e5); return [dt.getUTCMonth() + 1, dt.getUTCDate(), dt.getUTCDay()]; };
+const mdLabel = i => { const [m, d] = dayName(i); return `${p2(m)}.${p2(d)}`; };
+const MON = [4, 11, 18, 25, 32];   // 월요일: 11.30 12.07 12.14 12.21 12.28
+
+/* ── 눈금 ── */
+function ruler(w, h, on, labels) {
+  const cw = w / DAYS; let s = `<div class="rl" style="width:${w}px;height:${h}px">`;
+  cnt.forEach((c, i) => {
+    if (!c) return;
+    const hh = Math.max(6, Math.round(c / MAX * h));
+    s += `<i class="${on ? (i >= on[0] && i <= on[1] ? 'on' : '') : 'on'}" style="left:${(i * cw).toFixed(1)}px;width:${(cw - 4).toFixed(1)}px;height:${hh}px"></i>`;
+  });
+  s += `<div class="base"></div>`;
+  if (labels) s += `<div class="ax">` + labels.map(i => `<span style="${(i * cw + 70 > w) ? 'right:0' : `left:${(i * cw).toFixed(1)}px`}">${mdLabel(i)}</span>`).join('') + `</div>`;
+  return s + `</div>`;
+}
+const head = r => `<svg class="du" aria-hidden="true"><use href="#du"/></svg><span class="se">${r}</span>`;
+
+
+/* ── 새 카드 ── */
+const E = s => esc(s);
+const PEAK = cnt.indexOf(MAX);
+function coverBars() {
+  const W = 888, H = 420, cw = W / DAYS, px = Math.min(PEAK * cw, W - 220);
+  return `<div class="sl">${head('2026')}
+    <div class="cv"><h3><span class="n">12월</span><br>졸업전시 일정</h3><div class="meta">${TOTAL}곳 · ${mdLabel(idx(11, 26))} - ${mdLabel(lastStart)} 개막</div></div>
+    <div class="chart"><div class="pk" style="left:${px.toFixed(0)}px;top:-52px">${mdLabel(PEAK)} · ${MAX}곳</div>
+      <div style="position:absolute;left:0;right:0;bottom:0">${ruler(W, H - 4, null, MON)}</div></div></div>`;
+}
+function coverPhoto() {
+  return `<div class="sl ph"><div class="phbg"></div><div class="phlb">포스터·작품 사진 자리<br>(허락받은 것)</div><div class="shade"></div>${head('2026')}
+    <div class="bt"><h3><span class="n">12월</span><br>졸업전시 일정</h3><div class="meta">${TOTAL}곳 · ${mdLabel(idx(11, 26))} - ${mdLabel(lastStart)} 개막</div></div></div>`;
+}
+function coverMonth() {
+  // 월요일 11.30(idx 4)부터 5주
+  const start = 4, WD = ['월', '화', '수', '목', '금', '토', '일'];
+  let g = '';
+  for (let i = 0; i < 35; i++) {
+    const k = start + i, inRange = k >= 0 && k < DAYS, c = inRange ? cnt[k] : 0;
+    const dt = new Date(D0 + k * 864e5), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+    const label = (i === 0 || d === 1) ? `${p2(m)}.${p2(d)}` : String(d);
+    const lv = c === 0 ? 'z' : c <= 2 ? 'l1' : c <= 4 ? 'l2' : c <= 8 ? 'l3' : 'l4';
+    g += `<div class="c ${lv}${(m !== 12) ? ' o' : ''}"><span class="d">${label}</span>${c ? `<span class="n">${c}</span>` : ''}</div>`;
+  }
+  return `<div class="sl">${head('2026')}
+    <div class="cv"><h3><span class="n">12월</span><br>졸업전시 일정</h3><div class="meta">${TOTAL}곳 · 날짜별 개막 수</div></div>
+    <div class="mcal"><div class="wd">${WD.map(w => `<span>${w}</span>`).join('')}</div><div class="g">${g}</div></div></div>`;
+}
+function rowsOf(n) { return ITEMS.slice(n * PER, n * PER + PER); }
+function calSlide(n) {
+  const rows = rowsOf(n), W = 888;
+  const s0 = Math.min(...rows.map(r => idx(r.segs[0][0], r.segs[0][1])));
+  const e0 = Math.max(...rows.map(r => idx(r.segs[r.segs.length - 1][2], r.segs[r.segs.length - 1][3])));
+  const a = s0, b = Math.max(Math.min(e0, a + 13), a + 7), N = b - a + 1, cw = W / N;
+  const hd = (idx(rows[0].segs[0][0], rows[0].segs[0][1]) === idx(rows[rows.length - 1].segs[0][0], rows[rows.length - 1].segs[0][1])) ? mdLabel(a) : `${mdLabel(idx(rows[0].segs[0][0], rows[0].segs[0][1]))} - ${mdLabel(idx(rows[rows.length - 1].segs[0][0], rows[rows.length - 1].segs[0][1]))}`;
+  const WDN = ['일', '월', '화', '수', '목', '금', '토'];
+  let s = `<div class="sl">${head('12월 졸업전시')}<div class="hd"><h3>${hd}<small>개막</small></h3></div><div class="cal" style="height:${68 + rows.length * 142}px">`;
+  let days = '', wk = '';
+  for (let i = 0; i < N; i++) {
+    const [m, d, w] = dayName(a + i);
+    days += `<span style="left:${(i * cw).toFixed(1)}px;width:${cw.toFixed(1)}px">${d}<em>${WDN[w]}</em></span>`;
+    if (w === 0 || w === 6) wk += `<div class="wk" style="left:${(i * cw).toFixed(1)}px;width:${cw.toFixed(1)}px;height:100%"></div>`;
+  }
+  s += wk + `<div class="days">${days}</div>`;
+  rows.forEach(r => {
+    const dt = r.segs.length > 1 ? r.segs.map(fmtSeg).join(' · ') : fmtSeg(r.segs[0]);
+    const meta2 = r.info[MODE] || '';
+    s += `<div class="rw"><div class="nm">${E(r.a)}<span>${E(r.b)}</span></div><div class="dt">${r.segs.length > 1 ? fmtSeg([r.segs[0][0], r.segs[0][1], r.segs[r.segs.length - 1][2], r.segs[r.segs.length - 1][3]]) : dt}${r.star ? '*' : ''}</div>`;
+    r.segs.forEach(sg => {
+      const x0 = idx(sg[0], sg[1]), x1 = idx(sg[2], sg[3]);
+      if (x0 > b) return;
+      const cl = x1 > b, e = Math.min(x1, b);
+      s += `<div class="bar${cl ? ' r' : ''}" style="left:${((x0 - a) * cw).toFixed(1)}px;width:${((e - x0 + 1) * cw).toFixed(1)}px"></div>`;
+    });
+    if (meta2) s += `<div class="pl">${E(meta2)}</div>`;
+    s += `</div>`;
+  });
+  s += `</div>`;
+  if (rows.some(r => r.star)) s += `<div class="star">* 일정 재확인 필요</div>`;
+  return s + `</div>`;
+}
+/* 장소 묶음: 평탄 번호(FLAT index) 기준 */
+const VEN = [
+  { t: '인사동', m: '갤러리 라메르 · 동덕아트갤러리 · 인사1010', it: [21, 39, 41, 49, 54] },
+  { t: '서초 모나코스페이스', m: '같은 전시장에서 이어지는 졸업전시', it: [30, 45, 51] },
+  { t: '성신여대 돈암수정캠퍼스', m: '한 캠퍼스에서 여는 졸업전시', it: [11, 33, 36, 48] },
+  { t: '대학로', m: '홍익대 대학로아트센터', it: [28, 29] },
+  { t: '중앙대 서울캠퍼스', m: '301관 아트센터', it: [10, 31] },
+  { t: 'DDP', m: '동대문디자인플라자', it: [8, 'sp1'] }
+];
+function venueSlide(v) {
+  const stops = v.it.map(i => {
+    if (i === 'sp1') return { s0: idx(12, 1), dt: '12.01 - 12.05', a: SPECIAL[1].a, b: SPECIAL[1].b, p: '' };
+    const r = ITEMS[i];
+    return { s0: idx(r.segs[0][0], r.segs[0][1]), dt: r.segs.length > 1 ? r.segs.map(fmtSeg).join(' · ') : fmtSeg(r.segs[0]) + (r.star ? '*' : ''), a: r.a, b: r.b, p: r.info.p || '' };
+  }).sort((x, y) => x.s0 - y.s0);
+  const first = Math.min(...stops.map(s => s.s0));
+  let s = `<div class="sl">${head('12월 졸업전시')}<div class="vh"><h3>${E(v.t)}</h3><div class="meta">${stops.length}곳 · ${E(v.m)}</div></div><div class="line">`;
+  stops.forEach(t => { s += `<div class="st"><div class="dt">${t.dt}</div><div><b>${E(t.a)}</b><span>${E(t.b)}</span></div>${t.p ? `<i>${E(t.p)}</i>` : ''}</div>`; });
+  return s + `</div></div>`;
+}
+function special() {
+  let s = `<div class="sl">${head('12월 졸업전시')}<div class="sp" style="position:absolute;top:184px;left:96px;right:96px"><h3 style="font-size:80px">온라인 · 연합 전시</h3>`;
+  SPECIAL.forEach((x, j) => { s += `<div style="padding:36px 0 40px;border-top:2px solid ${j === 0 ? '#18181b' : '#e4e4e7'};margin-top:${j === 0 ? 64 : 0}px"><b style="display:block;font-size:60px;font-weight:600;line-height:1.2;letter-spacing:-0.03em">${E(x.a)}</b><span style="display:block;font-size:38px;color:#3f3f47;margin-top:8px">${E(x.b)}</span><em style="display:block;margin-top:20px;font-style:normal;font-size:36px;font-weight:500;color:#71717b;letter-spacing:0">${x.d}</em>${x.s ? `<em style="display:block;margin-top:4px;font-style:normal;font-size:36px;font-weight:500;color:#71717b;letter-spacing:0">${E(x.s)}</em>` : ''}</div>`; });
+  return s + `</div></div>`;
+}
+function ending() {
+  return `<div class="sl">${head('2026')}<div class="en"><h3>더 많은 전시를,<br>디유에서.</h3></div><div class="url">www.displayu.co.kr</div></div>`;
+}
+const CARDS = { c1: coverBars(), c2: coverPhoto(), c3: coverMonth(), e1: special(), e2: ending() };
+for (let i = 0; i < NCH; i++) CARDS['p' + (i + 1)] = calSlide(i);
+VEN.forEach((v, i) => CARDS['v' + (i + 1)] = venueSlide(v));
+function fillRow(id, keys, caps) {
+  document.getElementById(id).innerHTML = keys.map((k, i) => `<div class="item"><div class="fr">${CARDS[k]}</div><p class="cap">${k.toUpperCase()}${caps ? ' · ' + caps[i] : ''}</p></div>`).join('');
+}
+const q = new URLSearchParams(location.search).get('c');
+if (q && CARDS[q]) { document.body.classList.add('solo'); document.getElementById('solo').innerHTML = CARDS[q]; }
+else {
+  fillRow('rowC', ['c1', 'c2', 'c3'], ['막대 눈금', '사진 자리', '한 달 달력']);
+  fillRow('rowP1', Array.from({ length: NCH }, (_, i) => 'p' + (i + 1)));
+  fillRow('rowP2', VEN.map((_, i) => 'v' + (i + 1)), VEN.map(v => v.t));
+  fillRow('rowE', ['e1', 'e2'], ['특별', '끝']);
+  document.getElementById(MODE === 'a' ? 'ma' : 'mp').setAttribute('aria-current', 'true');
+  document.getElementById('cnt').textContent = `55곳 중 장소 ${ITEMS.filter(r => r.info.p).length}곳, 계정 ${ITEMS.filter(r => r.info.a).length}곳`;
+  document.getElementById('missl').innerHTML = ITEMS.filter(r => !r.info.p).map(r => `<li>${E(r.a)} ${E(r.b)} · ${r.segs.map(fmtSeg).join(' / ')}</li>`).join('');
+}
+
+/* 이미지 받기 — 카드 아래(사진 자리 표지는 이미지 없음) */
+const PNGS = new Set(['c1', 'c3', 'e1', 'e2', ...Array.from({ length: NCH }, (_, i) => 'p' + (i + 1)), ...VEN.map((_, i) => 'v' + (i + 1))]);
+document.querySelectorAll('.item').forEach(it => {
+  const k = it.querySelector('.cap').textContent.split(' ')[0].toLowerCase();
+  if (!PNGS.has(k)) return;
+  const a = document.createElement('a');
+  a.className = 'dl'; a.textContent = '이미지 받기'; a.download = k + '.png';
+  a.href = (MODE === 'a' && k[0] === 'p' ? 'png-a/' : 'png/') + k + '.png';
+  it.appendChild(a);
+});
+
+/* 마케팅팀에 묻고 싶은 것 — 고른 답은 이 기기에만(localStorage), 복사해 보냄 */
+const $ = id => document.getElementById(id);
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
+}
+const QS = [
+  { id: 'q1', t: '표지는 어느 쪽이 좋을까요?', o: ['1 막대 눈금', '2 사진 자리 (사진 사용 허락이 필요합니다)', '3 한 달 달력 (제안)'] },
+  { id: 'q2', t: '안쪽은 어느 쪽이 좋을까요?', o: ['구간 달력 (제안)', '장소 묶음', '둘을 섞어서'] },
+  { id: 'q3', t: '전시 아래 줄에는 무엇을 넣을까요?', o: ['장소 (제안)', '인스타 계정', '장소와 계정 둘 다 (글자가 작아집니다)'] },
+  { id: 'q4', t: '비어 있는 곳의 장소·계정을 채워 주실 수 있나요? (맨 아래 접힌 목록)', o: ['가능합니다', '일부 가능합니다', '어렵습니다'] },
+  { id: 'q5', t: '날짜가 자료마다 다른 두 곳의 정확한 날짜를 알려 주세요. (중앙대 서양화전공 12.06 또는 12.07 시작 · 성신여대 동양화과 12.15 또는 12.09 시작)', text: true },
+  { id: 'q6', t: '표지에 쓸 수 있는 포스터나 작품 사진이 있나요?', text: true },
+  { id: 'q7', t: '그 밖에 의견', text: true },
+];
+const QKEY = 'ig-weekly-answers';
+const qload = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '{}'); } catch (e) { return {}; } };
+const qsave = v => { try { localStorage.setItem(QKEY, JSON.stringify(v)); } catch (e) {} };
+(() => {
+  const saved = qload();
+  $('qf').innerHTML = QS.map((q, n) => `<fieldset><legend>${n + 1}. ${esc(q.t)}</legend>${q.text
+    ? `<textarea class="ta" name="${q.id}" aria-label="${esc(q.t)}" placeholder="입력해주세요">${esc(saved[q.id] || '')}</textarea>`
+    : `<div class="opts">${q.o.map(o => `<label class="op"><input type="radio" name="${q.id}" value="${esc(o)}"${saved[q.id] === o ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`}</fieldset>`).join('');
+  const read = () => { const f = new FormData($('qf')); const v = {}; QS.forEach(q => { v[q.id] = (f.get(q.id) || '').toString(); }); return v; };
+  $('qf').addEventListener('input', () => qsave(read()));
+  $('qf').addEventListener('change', () => qsave(read()));
+  $('qcopy').addEventListener('click', async () => {
+    const v = read();
+    const text = ['[12월 졸업전시 일정 · 마케팅팀 답변]', ...QS.map((q, n) => `${n + 1}. ${q.t}\n→ ${(v[q.id] || '').replace(/ \(제안\)$/, '').trim() || '—'}`)].join('\n\n');
+    toast((await copy(text)) ? '답변을 복사했습니다' : '복사하지 못했습니다');
+  });
+})();
+</script>
+</body>
+</html>
