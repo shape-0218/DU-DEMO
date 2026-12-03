@@ -149,12 +149,14 @@ body.solo #solo .sl { position: relative; transform: none; }
     <h2>확인이 필요한 것</h2>
     <ul class="notes">
       <li>학교·학과·기간은 보내 주신 자료 그대로입니다. 장소·계정은 확인된 값만 넣었고(<span id="cnt"></span>) 나머지는 비웠습니다. 장소는 학교 이름을 빼고 줄였으니 게시 전 확인이 필요합니다.</li>
-      <li>새로 넣은 7곳(경희대 조소·한국화, 전남대 서양화, 경북대 조소, 계명대 회화, 중앙대 조소, 성신여대 서양화·섬유텍스타일)의 장소는 다른 계정(unsigned_seoul)의 12월 캘린더를 근거로 했습니다. 게시 전 학과 공지 확인이 필요합니다.</li>
-      <li>날짜가 자료마다 다른 곳이 있습니다. 중앙대 서양화전공(자료 12.06 시작, 다른 두 곳은 12.07), 성신여대 동양화과(자료 12.15 시작, 한 곳은 12.09). 카드의 날짜는 보내 주신 자료 그대로입니다.</li>
+      <li>계정과 장소 대부분은 졸준위(@joljoon_we)의 「전국 졸업전시 일정 모음집」(11/27 기준)에서 읽어 넣었습니다. 그 뒤에 바뀐 곳이 있을 수 있어 게시 전 확인이 필요합니다.</li>
+      <li>경희대 조소·한국화, 전남대 서양화, 경북대 조소, 계명대 회화, 중앙대 조소, 성신여대 서양화·섬유텍스타일의 장소는 다른 계정(unsigned_seoul)의 12월 캘린더도 근거로 했습니다.</li>
+      <li>날짜가 자료마다 다른 곳이 있습니다. 중앙대 서양화전공(자료 12.06, 졸준위 12.07), 성신여대 섬유·텍스타일전공(자료 12.07, 졸준위 12.08), 덕성여대 서양화전공(자료 12.08, 졸준위 12.09), 충남대 한국화전공(자료 12.22, 졸준위 12.23), 동국대 WISE캠퍼스(자료 12.22–12.28, 졸준위 11.25–12.21), 성신여대 동양화과(자료 12.15, 다른 계정 12.09). 카드의 날짜는 보내 주신 자료 그대로입니다.</li>
+      <li>전주대 산업디자인학과는 졸준위 모음집의 계정(@jjid.degreeshow)을 넣었습니다.</li>
       <li>개막일 기준으로 묶었고, 특별 2곳(건국대 온라인·DDP 연합)은 12.01 줄에 함께 넣었습니다.</li>
       <li>끝 장 주소는 www.displayu.co.kr입니다. www 없는 주소는 아직 열리지 않아 하나로 정해야 합니다.</li>
     </ul>
-    <details style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer">장소가 비어 있는 곳</summary><ul class="notes" id="missl"></ul></details>
+    <details style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer">장소·계정이 비어 있는 곳</summary><ul class="notes" id="missl"></ul></details>
   </section>
 
   <section aria-labelledby="h-q" class="qs">
@@ -192,44 +194,55 @@ const SPECIAL = [
 const INFO = {
   0:  {p:"KUMA미술관 1~4F · 미술대학 1F·6F", a:"@khu_finearts_grad"},
   1:  {p:"용지관 컨벤션홀"},
-  3:  {p:"대강당 스페이스9"},
-  4:  {p:"극재미술관"},
-  10: {p:"301관 · 아트센터 2F"},
-  33: {p:"난향관 4F 파이룸 · 조형1관 1F S101"},
   2:  {p:"홍익대학교 현대미술관", a:"@hongik_printmaking"},
+  3:  {p:"대강당 스페이스9", a:"@knu_fineart_exhibition"},
+  4:  {p:"극재미술관", a:"@kmu_fineart2026"},
   5:  {p:"창조관 3층, 4층", a:"@cufa_studioart_2026"},
-  7:  {p:"MCC관 1층 코이노이아홀"},
+  6:  {p:"백석비전센터 3F 비전갤러리", a:"@bau_tooni @bau_gamegraphics"},
+  7:  {p:"MCC관 1층 코이노이아홀", a:"@mju.dcd_newera"},
   8:  {p:"DDP 아트홀 2관 B-1", a:"@cuk_gongso_grad"},
-  11: {p:"조형1관 S101 · 난향관 4F · 수정관 가온갤러리"},
-  12: {p:"서울 중구 예장동 소파로 138", a:"@seoularts.vcdgs"},
+  10: {p:"301관 · 아트센터 2F", a:"@cau.taeduri"},
+  11: {p:"조형1관 S101 · 난향관 4F · 수정관 가온갤러리", a:"@sswu_painting_g"},
+  12: {p:"남산캠퍼스 심재순관 B1-2F", a:"@seoularts.vcdgs"},
+  13: {p:"예술체육대학 2관 517호 · 6층 한림갤러리", a:"@donga_ceramicart"},
   14: {p:"백주년기념관 1~3층", a:"@snad_fa"},
   15: {p:"K-art Gallery 2F · 중앙로비 1F · 110호", a:"@kookmin_fineart"},
+  16: {p:"연극문화센터 2F 연극갤러리", a:"@yeonsung_archi"},
+  18: {p:"예술디자인대학 2F A&D갤러리", a:"@khu.4d"},
+  19: {p:"유나이티드 문화재단 1F 갤러리", a:"@kdu_design_dp"},
+  20: {p:"서울 RnL 로즈앤라임 갤러리 2층", a:"@cbnu_design2026"},
   21: {p:"인사동 갤러리 라메르 3층 6·7 전시실", a:"@smu.dcv"},
   22: {p:"예술디자인대학 9층", a:"@kucdshow"},
   23: {p:"광개토관 B1 세종뮤지엄갤러리", a:"@sejong_fineart"},
   24: {p:"백양누리 B1F 무악로타리홀", a:"@ydiagradshow"},
+  25: {p:"로즈앤라임 갤러리 B1F", a:"@mjumd_2026"},
+  26: {p:"마루아트센터 특별·그랜드·1~4관", a:"@_kiuphoto"},
   27: {p:"부산교육대학교 한새갤러리", a:"@pnu_furnituredesign"},
   28: {p:"홍익대 대학로아트센터 B2 갤러리 3실", a:"@cau_vd"},
   29: {p:"홍익대 대학로아트센터 지하 1층", a:"@dju_visual"},
   30: {p:"부띠크모나코 B1 모나코스페이스", a:"@mju_vcd_2026"},
-  20: {p:"서울 RnL 로즈앤라임 갤러리 2층"},
-  31: {p:"301관 아트센터 301갤러리"},
+  31: {p:"301관 아트센터 301갤러리", a:"@cau_fineart78"},
   32: {p:"미술관 3층"},
-  34: {a:"@jj_industrial_design"},
+  33: {p:"난향관 4F 파이룸 · 조형1관 1F S101", a:"@sswu_textile_2026"},
+  34: {p:"스타센터 B2F 하림미선홀", a:"@jjid.degreeshow"},
   35: {p:"예술공간 이아", a:"@jnu_fineart_51th"},
   36: {p:"수정관 1층 가온갤러리", a:"@sswu_metal_2026"},
+  37: {p:"갤러리 라메르 제1전시실", a:"@dswufineart.26"},
   38: {p:"천안캠퍼스 예술대학 A동 전시관", a:"@dku_sculpture_2026"},
   39: {p:"동덕아트갤러리", a:"@usw_sculpture"},
-  40: {p:"68동 제1파워플랜트 · 220동 우석갤러리"},
+  40: {p:"68동 제1파워플랜트 · 220동 우석갤러리", a:"@snudesignweek"},
   41: {p:"갤러리 라메르", a:"@yiu_fineart.2026"},
   42: {p:"비전타워 지하 1층 갤러리", a:"@gachon_fineart_gradshow"},
   44: {p:"고색뉴지엄 B1 전시실", a:"@swwu.project.x"},
   45: {p:"부띠끄모나코 지하 1층 모나코스페이스", a:"@cauphoto_vision"},
+  46: {p:"대구경북디자인진흥원 4F", a:"@kvcd_graduation"},
   47: {p:"북구 용봉로 77", a:"@cnu_k_art_"},
   48: {p:"돈암수정캠퍼스", a:"@2026_sungshin_orientalpainting"},
-  49: {p:"인사1010 (종로구 인사동 10길 10)"},
+  49: {p:"인사1010 B1~1F", a:"@swu_2026_fiber"},
+  50: {p:"레든갤러리 성수커넥트 B1F", a:"@hyu_aae_2026"},
   51: {p:"모나코스페이스 B1", a:"@inha.dt_26"},
-  54: {p:"서울 인사동 인사1010 B1~1F"}
+  53: {p:"WISE캠퍼스 갤러리 백상"},
+  54: {p:"인사1010", a:"@2026_cnu_koreanart"}
 };
 const MODE = ({ p: 'p', b: 'b', a: 'a', n: 'n' })[new URLSearchParams(location.search).get('m')] || 'b';   // b 장소와 계정(기본) · p 장소만 · a 계정만
 /* 전시 아래 한 줄: 장소는 왼쪽(길면 말줄임), 계정은 오른쪽 */
@@ -299,9 +312,11 @@ LIST.push({ s0: idx(12, 1), ord: 101, a: SPECIAL[1].a, b: SPECIAL[1].b, end: '12
 LIST.sort((x, y) => x.s0 - y.s0 || x.ord - y.ord);
 const byDay = []; LIST.forEach(it => { const g = byDay.find(x => x.s0 === it.s0); if (g) g.items.push(it); else byDay.push({ s0: it.s0, items: [it] }); });
 const dateText = it => `${mdLabel(it.s0)} - ${it.end}`.replace(/ - $/, ' -');
-const lineOf = it => {
+/* 글자 폭 어림(28px): 한글 27 · 영문·숫자 15 · 공백 7 · 기호 8 — 장소+계정이 한 줄에 안 들어갈 때만 두 줄로 */
+const tw = (t, k) => [...t].reduce((w, c) => w + (/[가-힣]/.test(c) ? 27 : c === ' ' ? 7 : /[·~\-,]/.test(c) ? 8 : k), 0);
+const lineOf = (it, W = 672) => {
   const info = it.sp ? { a: it.sp } : it.info;
-  if (MODE === 'b' && info.p && info.a && info.p.length + info.a.length > 32) return infoLine({ p: info.p }, 'l2') + infoLine({ a: info.a }, 'l2');
+  if (MODE === 'b' && info.p && info.a && tw(info.p, 15) + tw(info.a, 15.5) + 28 > W) return infoLine({ p: info.p }, 'l2') + infoLine({ a: info.a }, 'l2');
   return infoLine(info, 'l2');
 };
 const lines2 = it => lineOf(it).split('class="l2"').length - 1;
@@ -376,7 +391,7 @@ function slideD(v) {
     return LIST.find(x => x.ord === i);
   }).sort((x, y) => x.s0 - y.s0);
   let s = `<div class="sl">${head()}<div class="vh"><h3>${E(v.t)}</h3></div><div class="line">`;
-  stops.forEach(t => { s += `<div class="st"><div class="dt">${dateText(t)}</div><div><b>${E(t.a)}</b><span>${E(t.b)}</span></div>${lineOf(t)}</div>`; });
+  stops.forEach(t => { s += `<div class="st"><div class="dt">${dateText(t)}</div><div><b>${E(t.a)}</b><span>${E(t.b)}</span></div>${lineOf(t, 810)}</div>`; });
   return s + `</div></div>`;
 }
 
@@ -399,7 +414,7 @@ else {
   fillRow('rowZ', ['z1'], ['끝']);
   document.getElementById('m' + MODE).setAttribute('aria-current', 'true');
   document.getElementById('cnt').textContent = `55곳 중 장소 ${ITEMS.filter(r => r.info.p).length}곳, 계정 ${ITEMS.filter(r => r.info.a).length}곳`;
-  document.getElementById('missl').innerHTML = ITEMS.filter(r => !r.info.p).map(r => `<li>${E(r.a)} ${E(r.b)} · ${r.segs.map(fmtSeg).join(' / ')}</li>`).join('');
+  document.getElementById('missl').innerHTML = ITEMS.filter(r => !r.info.p || !r.info.a).map(r => `<li>${E(r.a)} ${E(r.b)} · ${r.segs.map(fmtSeg).join(' / ')} · 빈 곳: ${[!r.info.p && '장소', !r.info.a && '계정'].filter(Boolean).join('·')}</li>`).join('');
 }
 
 /* 이미지 받기 — 카드 아래. 안쪽 카드는 보는 방식(장소와 계정·장소만·계정만)에 맞는 폴더에서 */
@@ -423,7 +438,7 @@ const QS = [
   { id: 'q1', t: '안쪽은 어느 쪽이 좋을까요?', o: ['날짜 색인 (제안)', '장소 묶음', '두 가지를 섞어서'] },
   { id: 'q2', t: '전시 아래 줄에는 무엇을 넣을까요?', o: ['장소와 계정 둘 다 (제안)', '장소만', '계정만'] },
   { id: 'q3', t: '비어 있는 곳의 장소·계정을 채워 주실 수 있나요? (맨 아래 접힌 목록)', o: ['가능합니다', '일부 가능합니다', '어렵습니다'] },
-  { id: 'q4', t: '날짜가 자료마다 다른 두 곳의 정확한 날짜를 알려 주세요. (중앙대 서양화전공 12.06 또는 12.07 시작 · 성신여대 동양화과 12.15 또는 12.09 시작)', text: true },
+  { id: 'q4', t: '날짜가 자료마다 다른 곳의 정확한 날짜를 알려 주세요. (중앙대 서양화전공 12.06 또는 12.07 · 성신여대 섬유·텍스타일 12.07 또는 12.08 · 덕성여대 서양화 12.08 또는 12.09 · 충남대 한국화 12.22 또는 12.23 · 동국대 WISE 12.22–12.28 또는 11.25–12.21 · 성신여대 동양화 12.15 또는 12.09)', text: true },
   { id: 'q5', t: '그 밖에 의견', text: true },
 ];
 const QKEY = 'ig-weekly-answers-2';
