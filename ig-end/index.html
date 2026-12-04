@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>12월 졸업전시 일정 · 마지막 장 시안 모음</title>
+<style>
+/* 마케팅 디자인팀에 보여 주는 배포 사본(12-04) — 원본은 review/ig-end/index.html, 고칠 땐 원본을 고친 뒤 build-deploy.py로 다시 만들고 ./sync.sh ig-end/index.html. */
+:root { --line: #e4e4e7; --ink: #000; --g5: #52525b; --g7: #71717b; --bg2: #f4f4f5; }
+*, *::before, *::after { box-sizing: border-box; letter-spacing: -0.03em; line-height: 1.4; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 14px/1.4 "Pretendard Variable", Pretendard, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { margin: 0; font-size: 20px; font-weight: 700; text-wrap: balance; }
+.lead { margin: 8px 0 0; color: var(--g5); max-width: 72ch; text-wrap: pretty; }
+.nt { margin: 12px 0 0; padding-left: 18px; color: var(--g5); max-width: 76ch; font-size: 12px; }
+.nt li { margin-top: 4px; text-wrap: pretty; }
+.dl { display: inline-block; margin-top: 2px; padding: 12px 0; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: #a1a1aa; text-underline-offset: 3px; }
+.chips { margin: 20px 0 0; display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; background: #fff; padding: 8px 0; z-index: 5; }
+.chips button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--bg2); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; transition: transform .16s cubic-bezier(.23, 1, .32, 1), background-color .16s; }
+.chips button:active { transform: scale(.96); }
+.chips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.chips button .n { margin-left: 6px; font-weight: 500; opacity: .6; font-variant-numeric: tabular-nums; }
+.grid { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px 16px; }
+.card { margin: 0; }
+.card button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; font: inherit; color: inherit; }
+.card .fr { position: relative; aspect-ratio: 1080 / 1350; outline: 1px solid var(--line); outline-offset: -1px; overflow: hidden; background: #fafafa; }
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card .nw { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 10px; background: #000; color: #fff; font-size: 12px; font-weight: 600; }
+.card .cap { margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+.card .cap small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--g7); }
+dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+dialog::backdrop { background: rgba(0,0,0,.72); }
+dialog img { display: block; max-width: 96vw; max-height: 92vh; width: auto; height: auto; }
+dialog .x { position: absolute; right: 0; top: -44px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .chips button { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>12월 졸업전시 일정 · 마지막 장 시안 모음</h1>
+  <p class="lead">12월 졸업전시 일정 게시물의 마지막 장(디유로 이어지는 장) 시안입니다. 탐색 화면과 전시장 벽을 쓴 후보를 모았습니다. 위 칩으로 갈래별로 보시고, 카드를 누르면 크게 열립니다. 카드 아래 「이미지 받기」로 이미지를 받으실 수 있습니다.</p>
+  <ul class="nt"><li>모든 카드의 제목은 「더 많은 전시를 디유에서」, 링크는 「프로필 링크」입니다. 문구는 정해진 것이 아니라 시안용입니다.</li><li>탐색 화면의 위쪽(검색창·분야·필터)은 디유 사이트(www.displayu.co.kr)를 캡처한 것이고, 포스터는 사이트에 올라온 전시 12점입니다. 포스터는 각 전시의 것이라 게시 전에 전시팀의 사용 허락 확인이 필요합니다.</li><li>포스터 중에는 12월이 아닌 전시(10월·11월)도 섞여 있습니다. 12월 전시가 늘어나면 바꿔 끼우면 됩니다.</li></ul>
+  <div class="chips" id="chips" role="group" aria-label="갈래"></div>
+  <div class="grid" id="grid"></div>
+</div>
+<dialog id="dlg"><button class="x" id="dx" type="button">닫기</button><img id="big" alt=""></dialog>
+
+<script>
+/* [파일, 이름, 설명, 갈래들, 새 시안 여부] */
+const ITEMS = [
+  ['v3-h', '탐색 화면 크게 (포스터 12점)', '디유 탐색(촘촘히 보기)을 크게 잘라 아래로 흘림', ['탐색']],
+  ['v3-k', '탐색 보기 전환 두 가지', '기본(2열)과 촘촘히(3열)를 나란히', ['탐색']],
+  ['v4-t1', '탐색 · 촘촘히 / 흰 바탕', '탐색 화면 위쪽 + 12월 전시 6점', ['탐색']],
+  ['v4-t2', '탐색 · 촘촘히 / 연한 회색 바탕', '같은 화면, 연한 회색 바탕', ['탐색']],
+  ['v3-i', '전시장 벽 (12점 3열)', '포스터 12점을 밝은 벽에', ['전시장 벽']],
+  ['v4-w1', '전시장 벽 / 밝은 벽 (6점)', '12월 전시 6점만 걸기', ['전시장 벽']],
+  ['v4-w2', '전시장 벽 / 어두운 벽 (6점)', '같은 6점을 어두운 벽에', ['전시장 벽', '검은 바탕']],
+  ['v5-a', '벽 · 4열 12점', '벽이 옆·아래로 이어짐', ['전시장 벽']],
+  ['v5-b', '벽 · 5열 촘촘', '같은 포스터가 되풀이된 예시(전시가 많을 때를 가정)', ['전시장 벽']],
+  ['v5-c', '촘촘한 벽 + 한 장 크게', '대표 전시 한 장을 앞에(같은 포스터가 되풀이된 예시)', ['전시장 벽']],
+  ['v6-m', '벽 · 5열 12점, 중복 없음', '큰 열·작은 열을 번갈아 걸어 12점을 한 번씩', ['전시장 벽']],
+  ['v3-j', '벽 + 탐색 화면', '벽 위에 탐색 화면(포스터 일부 겹침)', ['탐색+벽']],
+  ['v7-x1', '벽 위에 탐색 화면', '화면(12월 전시 6점) + 양옆 벽, 포스터가 겹치지 않음', ['탐색+벽']],
+  ['v7-x2', '화면 위쪽 띠 + 아래 벽', '검색창·필터 띠 + 포스터 12점 두 줄', ['탐색+벽']],
+  ['v7-x3', '어두운 벽 + 탐색 화면', '위 안의 어두운 벽 판', ['탐색+벽', '검은 바탕']],
+  ['n-p1', '흰 카드 + 벽 상자 + 폰 목업', '벽을 둥근 상자에 넣고 폰 목업이 걸침. 카드는 흰 바탕 유지', ['탐색+벽', '폰 목업']],
+  ['n-p2', '흰 카드 + 띠 + 벽 상자', '탐색 띠 아래에 포스터 12점을 둥근 상자로. 카드는 흰 바탕 유지', ['탐색+벽']],
+  ['n-k1', '검은 바탕 + 폰 목업 + 벽', '검은 카드, 폰 목업, 양옆 포스터', ['탐색+벽', '폰 목업', '검은 바탕']],
+  ['n-k2', '검은 바탕 · 벽 12점', '검은 카드에 5열 벽, 중복 없음', ['전시장 벽', '검은 바탕']]
+];
+const TAGS = ['전체', '탐색', '전시장 벽', '탐색+벽', '폰 목업', '검은 바탕'];
+let cur = '전체';
+try { cur = localStorage.getItem('ig-end-chip') || '전체'; if (!TAGS.includes(cur)) cur = '전체'; } catch (e) {}
+const $ = id => document.getElementById(id);
+const count = t => ITEMS.filter(i => t === '전체' || i[3].includes(t)).length;
+function renderChips() {
+  $('chips').innerHTML = TAGS.map(t => `<button type="button" data-t="${t}" aria-pressed="${t === cur}">${t}<span class="n">${count(t)}</span></button>`).join('');
+}
+function renderGrid() {
+  $('grid').innerHTML = ITEMS.filter(i => cur === '전체' || i[3].includes(cur)).map(i => `<figure class="card"><button type="button" data-f="${i[0]}" aria-label="${i[1]} 크게 보기"><div class="fr"><img loading="lazy" src="img/${i[0]}.png" alt=""></div></button><figcaption class="cap">${i[1]}<small>${i[2]}</small></figcaption><a class="dl" href="img/${i[0]}.png" download="마지막장-${i[0]}.png">이미지 받기</a></figure>`).join('');
+}
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.t; try { localStorage.setItem('ig-end-chip', cur); } catch (x) {} renderChips(); renderGrid(); });
+$('grid').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('big').src = `img/${b.dataset.f}.png`; $('dlg').showModal(); });
+$('dx').addEventListener('click', () => $('dlg').close());
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+renderChips(); renderGrid();
+</script>
+</body>
+</html>
