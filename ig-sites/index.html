@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>졸업전시 웹사이트 소개 · 포맷 시안</title>
+<style>
+/* 마케팅 디자인팀에 보여 주는 배포 사본(12-05) — 원본은 review/ig-sites-v1/index.html, 고칠 땐 원본을 고친 뒤 build-deploy.py로 다시 만들고 ./sync.sh ig-sites/index.html. */
+:root { --line: #e4e4e7; --ink: #18181b; --g5: #3f3f47; --g7: #71717b; --bg2: #f4f4f5; }
+*, *::before, *::after { box-sizing: border-box; letter-spacing: -0.03em; line-height: 1.4; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 14px/1.4 "Pretendard Variable", Pretendard, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { margin: 0; font-size: 20px; font-weight: 700; text-wrap: balance; }
+.lead { margin: 8px 0 0; color: var(--g5); max-width: 72ch; text-wrap: pretty; }
+section { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--ink); }
+h2 { margin: 0; font-size: 18px; font-weight: 600; text-wrap: balance; }
+.sub { margin: 4px 0 0; color: var(--g7); font-size: 12px; font-weight: 500; max-width: 76ch; text-wrap: pretty; }
+.grid { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 16px; }
+.card { margin: 0; }
+.card button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; font: inherit; color: inherit; }
+.card .fr { aspect-ratio: 1080 / 1350; outline: 1px solid var(--line); outline-offset: -1px; overflow: hidden; background: #fafafa; }
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cap { margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+.dl { display: inline-block; margin-top: 2px; padding: 12px 0; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: #a1a1aa; text-underline-offset: 3px; }
+ul.notes { margin: 12px 0 0; padding-left: 18px; color: var(--g5); max-width: 76ch; }
+ul.notes li { margin-top: 4px; text-wrap: pretty; }
+dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+dialog::backdrop { background: rgba(0,0,0,.72); }
+dialog img { display: block; max-width: 96vw; max-height: 92vh; width: auto; height: auto; }
+dialog .x { position: absolute; right: 0; top: -44px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>졸업전시 웹사이트 소개 · 포맷 시안</h1>
+  <p class="lead">12월 전시 웹사이트 19곳으로 만든 포맷 시안입니다. A 주소 목차, B 화면 한 장씩, C 주소창 틀 세 가지와 표지 두 가지가 있습니다. 카드를 누르면 크게 열리고, 아래 「이미지 받기」로 이미지를 받으실 수 있습니다.</p>
+  <section><h2>표지</h2><p class="sub">1 제목만 · 2 주소를 글자 그림으로</p><div class="grid"><figure class="card"><button type="button" data-f="k1" aria-label="표지 1 · 제목만 크게 보기"><div class="fr"><img loading="lazy" src="img/k1.png" alt=""></div></button><figcaption class="cap">표지 1 · 제목만</figcaption><a class="dl" href="img/k1.png" download="졸업전시웹사이트-k1.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="k2" aria-label="표지 2 · 주소를 글자 그림으로 크게 보기"><div class="fr"><img loading="lazy" src="img/k2.png" alt=""></div></button><figcaption class="cap">표지 2 · 주소를 글자 그림으로</figcaption><a class="dl" href="img/k2.png" download="졸업전시웹사이트-k2.png">이미지 받기</a></figure></div></section><section><h2>A · 주소 목차</h2><p class="sub">개막일 순서로 학교·학과 아래에 주소를 크게 썼습니다.</p><div class="grid"><figure class="card"><button type="button" data-f="a1" aria-label="A-1 크게 보기"><div class="fr"><img loading="lazy" src="img/a1.png" alt=""></div></button><figcaption class="cap">A-1</figcaption><a class="dl" href="img/a1.png" download="졸업전시웹사이트-a1.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="a2" aria-label="A-2 크게 보기"><div class="fr"><img loading="lazy" src="img/a2.png" alt=""></div></button><figcaption class="cap">A-2</figcaption><a class="dl" href="img/a2.png" download="졸업전시웹사이트-a2.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="a3" aria-label="A-3 크게 보기"><div class="fr"><img loading="lazy" src="img/a3.png" alt=""></div></button><figcaption class="cap">A-3</figcaption><a class="dl" href="img/a3.png" download="졸업전시웹사이트-a3.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="a4" aria-label="A-4 크게 보기"><div class="fr"><img loading="lazy" src="img/a4.png" alt=""></div></button><figcaption class="cap">A-4</figcaption><a class="dl" href="img/a4.png" download="졸업전시웹사이트-a4.png">이미지 받기</a></figure></div></section><section><h2>B · 화면 한 장씩</h2><p class="sub">사이트 첫 화면을 폰 틀에 넣고 위에 학교·학과·주소를 썼습니다.</p><div class="grid"><figure class="card"><button type="button" data-f="b1" aria-label="B-1 크게 보기"><div class="fr"><img loading="lazy" src="img/b1.png" alt=""></div></button><figcaption class="cap">B-1</figcaption><a class="dl" href="img/b1.png" download="졸업전시웹사이트-b1.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="b2" aria-label="B-2 크게 보기"><div class="fr"><img loading="lazy" src="img/b2.png" alt=""></div></button><figcaption class="cap">B-2</figcaption><a class="dl" href="img/b2.png" download="졸업전시웹사이트-b2.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="b3" aria-label="B-3 크게 보기"><div class="fr"><img loading="lazy" src="img/b3.png" alt=""></div></button><figcaption class="cap">B-3</figcaption><a class="dl" href="img/b3.png" download="졸업전시웹사이트-b3.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="b4" aria-label="B-4 크게 보기"><div class="fr"><img loading="lazy" src="img/b4.png" alt=""></div></button><figcaption class="cap">B-4</figcaption><a class="dl" href="img/b4.png" download="졸업전시웹사이트-b4.png">이미지 받기</a></figure></div></section><section><h2>C · 주소창 틀</h2><p class="sub">주소를 브라우저 주소창 모양 안에 쓰고 아래에 학교·학과를 썼습니다.</p><div class="grid"><figure class="card"><button type="button" data-f="c1" aria-label="C-1 크게 보기"><div class="fr"><img loading="lazy" src="img/c1.png" alt=""></div></button><figcaption class="cap">C-1</figcaption><a class="dl" href="img/c1.png" download="졸업전시웹사이트-c1.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="c2" aria-label="C-2 크게 보기"><div class="fr"><img loading="lazy" src="img/c2.png" alt=""></div></button><figcaption class="cap">C-2</figcaption><a class="dl" href="img/c2.png" download="졸업전시웹사이트-c2.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="c3" aria-label="C-3 크게 보기"><div class="fr"><img loading="lazy" src="img/c3.png" alt=""></div></button><figcaption class="cap">C-3</figcaption><a class="dl" href="img/c3.png" download="졸업전시웹사이트-c3.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="c4" aria-label="C-4 크게 보기"><div class="fr"><img loading="lazy" src="img/c4.png" alt=""></div></button><figcaption class="cap">C-4</figcaption><a class="dl" href="img/c4.png" download="졸업전시웹사이트-c4.png">이미지 받기</a></figure><figure class="card"><button type="button" data-f="c5" aria-label="C-5 크게 보기"><div class="fr"><img loading="lazy" src="img/c5.png" alt=""></div></button><figcaption class="cap">C-5</figcaption><a class="dl" href="img/c5.png" download="졸업전시웹사이트-c5.png">이미지 받기</a></figure></div></section><section><h2>마지막 장</h2><p class="sub">앞서 보내 드린 마지막 장 시안(벽 · 5열 12점) 가운데 하나를 자리 표시로 넣었습니다.</p><div class="grid"><figure class="card"><button type="button" data-f="end" aria-label="마지막 장 크게 보기"><div class="fr"><img loading="lazy" src="img/end.png" alt=""></div></button><figcaption class="cap">마지막 장</figcaption><a class="dl" href="img/end.png" download="졸업전시웹사이트-end.png">이미지 받기</a></figure></div></section>
+  <section>
+    <h2>확인이 필요한 사항</h2>
+    <ul class="notes">
+      <li>사이트 목록은 각 학과 인스타그램 프로필의 링크를 읽어 모았고, 모두 열리는 것을 확인했습니다. 12월 시작 전시의 사이트·초대장이며, 날짜는 개막일 기준입니다.</li>
+      <li>B의 화면은 각 전시 사이트를 폰 크기로 캡처한 것입니다. 게시에 쓰려면 전시팀의 사용 허락(DM)이 필요하고, 사이트가 바뀌면 화면도 달라집니다.</li>
+      <li>주소는 https://를 뺐습니다. 인스타그램 게시글의 주소는 눌리지 않으므로 프로필 링크나 스토리 링크 스티커로 연결해야 합니다.</li>
+      <li>주소가 둘 이상인 곳은 하나만 넣었습니다. 인증서 오류로 열리지 않는 사이트와 임시 미리보기 주소는 뺐습니다.</li>
+      <li>문구와 구성은 정해진 것이 아니라 시안용입니다.</li>
+    </ul>
+  </section>
+</div>
+<dialog id="dlg"><button class="x" id="dx" type="button">닫기</button><img id="big" alt=""></dialog>
+<script>
+var d = document.getElementById('dlg');
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.card button'); if (!b) return;
+  document.getElementById('big').src = 'img/' + b.dataset.f + '.png'; d.showModal();
+});
+document.getElementById('dx').addEventListener('click', function () { d.close(); });
+d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+</script>
+</body>
+</html>
